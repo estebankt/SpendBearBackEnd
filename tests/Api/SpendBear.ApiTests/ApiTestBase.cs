@@ -64,6 +64,7 @@ public abstract class ApiTestBase : IAsyncLifetime
                     RemoveAndRegisterDbContext<Identity.Infrastructure.Data.IdentityDbContext>(services, connectionString, "identity");
                     RemoveAndRegisterDbContext<Notifications.Infrastructure.Persistence.NotificationsDbContext>(services, connectionString, "notifications");
                     RemoveAndRegisterDbContext<Analytics.Infrastructure.Persistence.AnalyticsDbContext>(services, connectionString, "analytics");
+                    RemoveAndRegisterDbContext<StatementImport.Infrastructure.Persistence.StatementImportDbContext>(services, connectionString, "statement_import");
                 });
             });
 
