@@ -62,11 +62,28 @@ stages:
         dotnet test \
           --configuration $(BUILD_CONFIGURATION) \
           --no-build \
-          --filter "FullyQualifiedName~Domain|Application" \
+          --filter "FullyQualifiedName~Domain|Application|Infrastructure" \
           --logger trx \
           --collect:"XPlat Code Coverage" \
           --results-directory $(Agent.TempDirectory)/TestResults
       displayName: 'Unit Tests'
+
+    # These start their own PostgreSQL containers (TestContainers); Docker is preinstalled on ubuntu-latest
+    - script: |
+        dotnet test tests/Integration/SpendBear.IntegrationTests \
+          --configuration $(BUILD_CONFIGURATION) \
+          --no-build \
+          --logger trx \
+          --results-directory $(Agent.TempDirectory)/TestResults
+      displayName: 'Integration Tests'
+
+    - script: |
+        dotnet test tests/Api/SpendBear.ApiTests \
+          --configuration $(BUILD_CONFIGURATION) \
+          --no-build \
+          --logger trx \
+          --results-directory $(Agent.TempDirectory)/TestResults
+      displayName: 'API Tests'
 
     - task: PublishTestResults@2
       displayName: 'Publish Test Results'
